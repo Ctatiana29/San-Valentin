@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi San Valentín? 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    overflow:hidden;
+    padding:20px;
+}
+
+/* Tarjeta responsive */
+.card{
+    background:white;
+    width:100%;
+    max-width:400px;
+    padding:30px 25px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    font-size:clamp(22px, 5vw, 28px);
+    color:#e91e63;
+    margin-bottom:10px;
+}
+
+p{
+    font-size:clamp(14px, 4vw, 16px);
+    color:#555;
+    margin-bottom:15px;
+}
+
+.countdown{
+    font-size:clamp(14px, 4vw, 16px);
+    color:#e91e63;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+/* Botones flexibles */
+.buttons{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+}
+
+button{
+    flex:1 1 120px;
+    padding:12px;
+    font-size:clamp(14px, 4vw, 16px);
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:#e91e63;
+    color:white;
+}
+
+#yesBtn:hover{
+    transform:scale(1.05);
+    background:#c2185b;
+}
+
+#noBtn{
+    background:#ccc;
+    position:relative;
+}
+
+/* Corazones */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    animation: float 6s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{ transform:translateY(0) scale(1); opacity:0.7;}
+    100%{ transform:translateY(-110vh) scale(1.5); opacity:0;}
+}
+
+/* Pantallas pequeñas extra */
+@media (max-width:350px){
+    .card{
+        padding:20px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>¿Quieres ser mi San Valentín? 💕</h1>
+    <p>Prometo hacer de este día algo especial contigo ✨</p>
+
+    <div class="countdown" id="countdown"></div>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="yes()">¡Sí! 💖</button>
+        <button id="noBtn" onclick="moveButton()">No 😅</button>
+    </div>
+</div>
+
+<script>
+// 🎉 Si acepta
+function yes(){
+    document.body.innerHTML = `
+        <div style="display:flex;justify-content:center;align-items:center;height:100vh;text-align:center;flex-direction:column;color:white;">
+            <h1 style="font-size:clamp(26px,6vw,40px);">¡Sabía que dirías que sí! 💘</h1>
+            <p style="font-size:clamp(16px,5vw,22px);">Prepárate para un San Valentín inolvidable ✨</p>
+            <div style="font-size:60px;">💖💖💖</div>
+        </div>
+    `;
+}
+
+// 😅 Botón que se mueve pero sin salirse en móvil
+function moveButton(){
+    const btn = document.getElementById("noBtn");
+    const card = document.querySelector(".card");
+
+    const maxX = card.clientWidth - btn.clientWidth;
+    const maxY = card.clientHeight - btn.clientHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    btn.style.position = "absolute";
+    btn.style.left = randomX + "px";
+    btn.style.top = randomY + "px";
+}
+
+// ⏳ Contador para 14 febrero 2026
+const countdown = document.getElementById("countdown");
+const valentines = new Date("Feb 14, 2026 00:00:00").getTime();
+
+setInterval(()=>{
+    const now = new Date().getTime();
+    const distance = valentines - now;
+
+    const days = Math.floor(distance/(1000*60*60*24));
+    const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+    const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+
+    countdown.innerHTML = 
+    `Faltan ${days} días, ${hours} horas y ${minutes} minutos 💝`;
+},1000);
+
+// 💖 Corazones flotando
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*20 + 10)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(createHeart,600);
+</script>
+
+</body>
+</html>
